@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Healtho - Symptom Checker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🩺 Healtho - Symptom Checker</h1>
+        <form method="POST">
+            <p>Select symptoms you are experiencing:</p>
+            {% for symptom in symptoms %}
+                <div class="checkbox">
+                    <input type="checkbox" name="symptoms" value="{{ symptom }}"> {{ symptom.replace('_', ' ').title() }}<br>
+                </div>
+            {% endfor %}
+            <br>
+            <input type="submit" value="Check Diagnosis">
+        </form>
+        {% if result %}
+        <div class="result">
+            <h2>Prediction: {{ result }}</h2>
+            <p><strong>Other symptoms:</strong> {{ others }}</p>
+            <p><strong>Doctor Advice:</strong> {{ advice }}</p>
+            {% if chart_path %}
+                <img src="{{ url_for('static', filename=chart_path) }}" alt="Risk Chart">
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
